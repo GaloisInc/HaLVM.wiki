@@ -29,7 +29,7 @@ Whatever you want, really. We started out using it as a platform for playing aro
 
 The HaLVM comes with an array of examples and test cases, located in the `static-bits/examples` directory of the main HaLVM tree. These may be a good place to start. In addition, we recommend checking out the library documentation for the HaLVM-specific libraries.
 
-Finally, we strongly recommend you at least flip on the `verbose` option for your hypervisor, as described in the section [[Supported Systems]]. This makes debugging much easier. 
+Finally, we strongly recommend you at least flip on the `verbose` option for your hypervisor, as described in the section [[SupportedSystems]]. This makes debugging much easier. 
 
 How mature is the HaLVM?
 ------------------------
@@ -38,7 +38,7 @@ Prior to this release of the HaLVM, the bulk of its testing has come through usi
 
 We use Fedora 16 and 17 almost exclusively for HaLVM development, with more of us using Fedora 17 as time goes on. If you want to know what the best-supported platform is, there you go. Other platforms, such as Ubuntu, take us longer to get back to you about.
 
-Please see the wiki page [[Supported Systems]] for more information.
+Please see the wiki page [[SupportedSystems]] for more information.
 
 If you would like to report a problem you have found, please file a bug report using the issue list associated with this GitHub tree. You will want to [sign up for the mailing list](http://community.galois.com/mailman/listinfo/halvm-devel sign up for the mailing list) first, of course.
 
