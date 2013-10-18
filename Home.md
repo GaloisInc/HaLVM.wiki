@@ -2,13 +2,19 @@ The **Ha**skell **L**ightweight **V**irtual **M**achine (or, informally, the **H
 
 The HaLVM is released under a non-restrictive BSD3 license. If you are using the HaLVM for something in your work, please [email us](mailto:halvm@galois.com) at `halvm@galois.com`! We would very much love to hear about it.
 
-Latest News
------------
+Current Release
+---------------
 
- * *July 25th, 2012*: Switch to GitHub largely complete, including the wiki. Yay!
- * *Mar 29th, 2012*: *WARNING WARNING WARNING* The HaLVM repository is in the process of MOVING. We will keep the one on code.galois.com up for as long as possible, but be prepared for downtimes and outages. We apologize for any problems you may experience.
- * *Mar 15th, 2012*: HaLVM now supports 64-bit execution, runs fine on stock Fedora 16. Yay! Please see the download and install information for further information on the Download and Install page.
- * *Nov 30th, 2010*: [Initial release of the HaLVM](http://corp.galois.com/blog/2010/11/30/galois-releases-the-haskell-lightweight-virtual-machine-halv.html)
+The current "release" is a Developer's Preview of HaLVM Version 2.0. HaLVM 2.0 brings ...
+ 
+  * An update to GHC 7.8
+  * Support for GHC's threaded runtime, which appears to dramatically improve performance.
+  * SMP HaLVM support
+  * 0-copy networking (sort of)
+  * Much more sensible base library APIs
+  * Improved compatibility with existing libraries.
+
+This is a preview release: please do not use this for critical systems.
 
 Why did you build the HaLVM?
 ----------------------------
@@ -34,11 +40,11 @@ Finally, we strongly recommend you at least flip on the `verbose` option for you
 How mature is the HaLVM?
 ------------------------
 
-Prior to this release of the HaLVM, the bulk of its testing has come through using it to prototype lightweight Xen domains, coupled with a somewhat substantial test suite. Bear in mind that there are many possible variables in these kinds of systems, and our testing has necessarily been quite specific. Thus, it is possible, if not likely, that you will hit an edge case of the HaLVM or a combination of tools that will not work for you.
+Eh.
 
-We use Fedora 16 and 17 almost exclusively for HaLVM development, with more of us using Fedora 17 as time goes on. If you want to know what the best-supported platform is, there you go. Other platforms, such as Ubuntu, take us longer to get back to you about.
+The current master branch is a "developer's preview" branch, for lack of a better term. In its current form (October 18th, 2013), the HaLVM has been tested on 64-bit, Xen 4.2, Fedora 19-based systems. To some extent. Brief translation: it works on my machine, sometimes, and I'm hoping it works on yours, sometimes.
 
-Please see the wiki page [[SupportedSystems]] for more information.
+At some future date, we will reach feature-completeness and meet our robustness goals, at which time we will branch off a stable release for those interested. 
 
 If you would like to report a problem you have found, please file a bug report using the issue list associated with this GitHub tree. You will want to [sign up for the mailing list](http://community.galois.com/mailman/listinfo/halvm-devel sign up for the mailing list) first, of course.
 
@@ -48,5 +54,18 @@ How can I get involved?
 We are always looking for ways to improve the HaLVM, either through new features or bug fixes. If you would like to get involved, feel free to grab your own fork of the HaLVM and get going! We are always looking for new developers interested in pushing the state of the HaLVM. In general, we're very open regarding new features or bug fixes, however please follow these simple guidelines:
 
   * Do not use tab characters unless you are forced to by the file format.
-  * Unless the rest of the file completely and obviously ignores this rule, please keep your line lengths to 80 characters or less.
-  * We'd greatly appreciate it if you tried your patch from a clean build (either a fresh checkout of your fork or after a `make mrproper`) before sending it to us.
+  * Please keep your line lengths to 80 characters or less.
+  * We'd greatly appreciate it if you tried your patch from a clean build (a fresh checkout of your fork) before sending it to us.
+
+How do I develop HaLVMs?
+------------------------
+
+The HaLVM is a nifty tool, but there are some down-sides. One critical downside is the lack of debugging tools, which can make finding and fixing errors a bit more difficult that usual. So if you want to write HaLVM code, here are a few suggestions to help you along:
+
+* First, try to write as much code as you can as a normal Haskell program. This will make your life a lot easier while you're developing the majority of your code. Many of the higher-level libraries that make the HaLVM a bit more pleasant to work with (Hans, Halfs, etc.) have normal-world variations that you can use for testing. Once you're done with this conversion, then work on refactoring your system so that you can have both normal-world and HaLVM variants. Only at that point should you start putting things on the HaLVM.
+* Second, the debugging mechanisms in the HaLVM are limited to three basic mechanisms, as follows:
+  * `writeConsole`: Using the normal Xen console to determine input values. This can work in some cases, but beware: this console is heavily buffered. Thus, it can be useful for printing input values but has less use as a "did I get here?" debugging aid.
+  * `writeDebugConsole`: The Xen debug console can contain more information about your problems than the normal console. To make use of it, you must have used a custom Xen build that set "verbose=y" in the build process (versions of these packages for Fedora 19 can be found [here](http://uhsure.com/halvm-xen-rpms/)). The Haskell function `writeDebugConsole` will send output to this console, as will `printf` from C. To see the output, run "xm dmesg" from the Dom0 command line.
+  * Divide by 0. If the HaLVM experiences a division by 0 fault, it will print information to the debug console (see previous). This is a last-ditch way to tell if you've gotten to a particular location, if (for some reason) you're worried about print not working.
+
+If you are planning to work on the HaLVM itself, rather than building HaLVMs, the above tips still apply. In addition, be aware that the current build system is flaky. There's a ticket on this subject. Because of its various oddities, it will sometimes fail to build modified files, and will sometimes fail to build dependencies it should. So if you're debugging a problem and what you're seeing seems crazy, consider 'make clean'. And if that doesn't help, consider pulling a fresh version of the repo and starting from there. Apologies for the inconvenience: it's on our list. In addition, if this seems like a problem you'd like to tackle, please comment on the ticket and see what you can do!
