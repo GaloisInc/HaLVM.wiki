@@ -2,7 +2,7 @@ OK, so you're interested in building a HaLVM web server, because you think that'
 
 ## Step #1: Get and build the HaLVM ##
 
-You may have already done this. If not, your first step is to install GHC 7.8.3, Alex 3.1+, Happy 1.19+, and cabal-install 1.20+. (Alternatively, you can wait until #15 is fixed, which should get these pre-reqs for you if you don't have them.)
+You may have already done this. If not, your first step is to install GHC 7.8.3, Alex 3.1+, Happy 1.19+, and cabal-install 1.20+. (Alternatively, you can wait until [this bug](#15) is fixed, which should get these pre-reqs for you if you don't have them.)
 
 Then run:
 
@@ -20,7 +20,7 @@ Then run:
 
 This will take a bit, but when it's done, you'll have a shiny new HaLVM in ./dist.
 
-(As an aside, the --enable-gmp is there due to a minor oddity in the Haskell text package. I've submitted a (bos/text#96) patch, so hopefully this will not be necessary in the future.)
+(As an aside, the --enable-gmp is there due to a minor oddity in the Haskell text package. I've submitted a [patch](bos/text#96), so hopefully this will not be necessary in the future.)
 
 Final step, let's get the HaLVM in your path:
 
