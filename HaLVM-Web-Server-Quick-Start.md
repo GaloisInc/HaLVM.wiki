@@ -2,6 +2,8 @@ OK, so you're interested in building a HaLVM web server, because you think that'
 
 ## Step #1: Get and build the HaLVM ##
 
+(This has been tested on Fedora 20 and whatever version of ArchLinux existed on October 24th, 2014. 64-bit, in both cases.)
+
 You may have already done this. If not, your first step is to install GHC 7.8.3, Alex 3.1+, Happy 1.19+, and cabal-install 1.20+. (Alternatively, you can wait until [this bug](#15) is fixed, which should get these pre-reqs for you if you don't have them.)
 
 Then run:
