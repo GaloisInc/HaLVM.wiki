@@ -1,37 +1,63 @@
-Supported Systems
-=================
+# Supported Systems
 
-Galois does its primary HaLVM development work on 64-bit PAE Fedora 16 and 17-based machines. When possible, we use slightly modified versions of the stock Fedora Xen installation as our base system.
+Galois does its primary HaLVM development work on Fedora.
 
-The HaLVM has previously supported Xen versions 3.4 and older versions of Fedora. Furthermore, there was (at some point) testing against versions of Ubuntu. We have not tested against any of these cases in quite some time, however, and so you may experience some issues. If you succeed in building it for any of these platforms, however, please [let us know](mailto:halvm@galois.com), so we can update this page! 
+Typically, you can expect that we're using 64-bit machines running either the latest version of Fedora or the version prior. For example, we're only now (Jan 1st, 2015) beginning to switch over to Fedora 21 from Fedora 20.
 
-Finally, the HaLVM supports only one virtual CPU per HaLVM instance. If you're interested in allowing multiple virtual CPUs per instance, please let us know. This is a feature that has been waiting many years to happen, and we'd love to find some active, interested customers or developers.
+We also have build slaves running builds for these (Fedora RELEASE and RELEASE-1), for 32-bit PAE Fedora systems (RELEASE and RELEASE-1), and for whatever Ubuntu LTS is most recent. However, these only do build testing, not actual testing.
 
-Potentially Useful Xen Modifications
-------------------------------------
+Every once and awhile, we'll also do a test or three on Arch. Usually it's when someone reminds us to do it, though, or files a bug.
+
+## Multi-CPU Systems
+
+HaLVMs will now support multiple virtual processors if provided them and if you compile with the `-threaded` flag. The latter will require changes to your build scripts or cabal files. The former simply requires a change to your config file, along these lines:
+
+     vcpus = 4
+
+I should also note that the `-threaded` flag makes some IO-bound HaLVMs run faster, even when used with a single virtual CPU.
+
+## Potentially Useful Xen Modifications
 
 When developing HaLVMs inside Galois, we make two small-in-text but drastic-in-effect changes to Xen. These changes make it much easier for us to develop HaLVMs, at the expense of slowing the system down in one case and throwing out a whole security mechanism in another.
 
-Turn On The Verbose Flag
-------------------------
+### Turn On The Verbose Flag
 
 Firstly, when building Xen, we turn on the `verbose` flag. We usually do this by simply modifying the file `xen/Rules.mk` to change `verbose ?= n` to `verbose ?= y`; but you can do this in several possible ways depending on your preferences (for example, `make debug=y` in the root directory would probably suffice).
 
 We suspect that this slows the kernel down, but we haven't done any testing to confirm or quantify this.
 
-If you want to work with Fedora, it is usually best to utilize Fedora's most recent version of Xen. To do so, use the `yumdownloader` tool with the `--source` option to get the source RPM for Xen and friends. You can then modify the `xen.spec` file included to pass the correct options to the build process. For example, you can use this to have the build process pass "VERBOSE=y" to the build process. Then rebuild the RPM and install it as per normal.
+If you want to work with Fedora, then we have a yum repository all set up and ready to go for you. Simply add a file `/etc/yum.repos.d/halvm.repo` with the following contents:
 
-Turn Off Domain-Number-Based Security
--------------------------------------
+     [halvm]
+     name = HaLVM Repository
+     baseurl = http://www.galois.com/~awick/halvm-xen-repo/
+     gpgcheck = 1
+     gpgkey = http://www.galois.com/~awick/halvm-xen-repo/RPM-GPG-KEY-HaLVM
+     enabled = 1
 
-  > DO NOT DO THIS IF YOU HAVE ANYTHING CRITICAL ON YOUR MACHINE. YOU ARE DISABLING KEY SECURITY PROTECTIONS.
+Then run `yum update` and `yum install halvm-xen halvm-xen-devel`. Eventually we should probably put pre-packaged versions of the HALVM, there.
 
-We typically develop on machines that have no data on them besides what we're working on, that are well-protected by firewalls (or disconnected entirely), that only the developers have access to. Thus, if security is breached, we do not lose very much data. You should only do this if you are in a similar situation, or if you have developed a very strong XSM policy to make up for the security breach we are going to suggest.
+For those not using Fedora, then all you need to do is add 'verbose=y' to whatever make command your packaging system uses.
 
-Our second typical patch is to the file `xen/include/xen/sched.h`, in which we redefine the macro `IS_PRIV` as follows:
+### ... And then make it do something.
 
-> \#define IS_PRIV(_d) (1)
+Once you've built a version of Xen with the verbose flag on, you then actually have to tell Xen to push data out in a way that you can reach it. If you're using a version of Xen prior to Fedora 21 / Xen 4.4, then you need to add the following line to `/etc/default/grub`:
 
-Essentially stating that every domain is a privileged domain, thus turning off domain-number-based privilege checks.
+     GRUB_CMDLINE_XEN="console_to_ring"
 
-  > **AGAIN: THIS IS A MAJOR SECURITY RISK. DO NOT DO THIS UNLESS YOU ARE FULLY AWARE OF THE CONSEQUENCES AND ACCCEPT ALL RESPONSIBILITY FOR DOING SO.**
+If you're using Fedora 21 / Xen 4.4.1+, then you need to add this line to `/etc/default/grub`:
+
+     GRUB_CMDLINE_XEN="console_to_ring loglvl=all guest_loglvl=all"
+
+Then regenerate your grub configuration. Typically, this is the command you want, but consult your operating system's documentation to be sure:
+
+     % grub2-mkconfig -o /boot/grub/grub.cfg
+ 
+Once rebooted, you'll now have a version of Xen that's much handier for debugging. Using the HaLVM function `writeDebugConsole` will do a (mostly) buffer-free write to an internal log, which you can access via the Xen command:
+
+     % sudo xl dmesg
+
+One way to verify that you have done all the preceding steps correctly is to run a HaLVM; somewhere in the output, you should see something like this:
+
+     (d99) Starting 1-CPU HaLVM
+
