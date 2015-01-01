@@ -13,6 +13,7 @@ The current "release" is a Developer's Preview of HaLVM Version 2.0. HaLVM 2.0 b
   * 0-copy networking (sort of)
   * Much more sensible base library APIs
   * Improved compatibility with existing libraries.
+  * [Profiling Profiling Support]
 
 This is a preview release: please do not use this for critical systems.
 
