@@ -2,6 +2,10 @@
 
 The following questions have been asked (and hopefully answered) at least once.
 
+### Does the HaLVM support Cabal sandboxes?
+
+In our experience, Cabal sandboxes work fine with the HaLVM.
+
 ### `EACCES` / permissions problems and IVC / Rendezvous
 
 **Symptom**: HaLVMs running the `runLeftSide` or `runServer` routines (found in in `Communication.Rendezvous`) are throwing `EACCES` and dying. This is a XenStore permissions problem.
