@@ -29,6 +29,10 @@ Classic GHC supports two types of profiling:
 
 The HaLVM supports both of these options, along with any other GHC profiling flag. However, in order for the HaLVM to generate the appropriate data, you must provide it with disks on which to place the data. **You must use the disk name `xvdp1` for the `.prof` file, and `xvdp2` for the `.hp` file.** Unfortunately, because these are provided to the HaLVM as disks, you're going to have to guess how much space you're going to need for the files. `Prof` files are typically ASCII text, and will likely fit within a few megabytes. `HP` files, however, are collections of samples across the runtime of the program, so you'll have to make an intelligent guess based on how long you want to run the program.
 
+You need to create the raw disk file like this example:
+
+`dd if=/dev/zero of=prof.disk bs=1 count=1 seek=64M`
+
 Once you have the files created, you can pass the runtime system flags via Xen's `extra` config field, and the disks in as you would any other disk. For example, if you wanted to collect both bits of profiling information, and had created the files "prof.disk" and "hp.disk", you might end up with a config file that looks like this:
 
      kernel = "my_halvm"
