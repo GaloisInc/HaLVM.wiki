@@ -2,15 +2,30 @@
 
 The following questions have been asked (and hopefully answered) at least once.
 
+### `unix` failed to install!
+
+`halvm-ghc` is patently unable to compile the `unix` package, and anything that
+depends on it. There are a number of POSIX assumptions that do not make sense
+in a HaLVM context, such as a filesystem, processes, users, signals.
+
+If `unix` is being sucked in as a transitive dependency on `network`, consider HaNS,
+our pure Haskell network stack. The `network-hans` shim package is mostly 
+API-compatible with `network`, and a lucky porter may find it is a drop-in replacement.
+
+If a filesystem is needed, access to Xen disks as block devices is available through
+the `XenDevice` library. There is also `HalFS`, though this has not been supported
+for quite some time.
+
 ### Does the HaLVM support Cabal sandboxes?
 
 In our experience, Cabal sandboxes work fine with the HaLVM.
+Stick to `halvm-cabal`, though.
 
 ### `EACCES` / permissions problems and IVC / Rendezvous
 
 **Symptom**: HaLVMs running the `runLeftSide` or `runServer` routines (found in in `Communication.Rendezvous`) are throwing `EACCES` and dying. This is a XenStore permissions problem.
 
-**Solution**: The `mkrenddir` script must be run (as root, in Dom0) prior to using any IVC. This probably should be done at every boot, after `xenstored` has started.
+**Solution**: The `mkrenddir` script must be run (as root, in Dom0) prior to using any IVC. `mkrenddir` creates a directory in the XenStore named `/rendezvous` and grants write permission to ordinary, unprivileged domains. The XenStore is transient, so `mkrenddir` should be run after every reboot, or prior to application launch.
 
 ### I can't access my HaLVM WebServer / HaNS appliance!
 
