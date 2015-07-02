@@ -26,14 +26,17 @@ Firstly, when building Xen, we turn on the `verbose` flag. We usually do this by
 
 We suspect that this slows the kernel down, but we haven't done any testing to confirm or quantify this.
 
-If you want to work with Fedora, then we have a yum repository all set up and ready to go for you. Simply add a file `/etc/yum.repos.d/halvm.repo` with the following contents:
+If you want to work with Fedora, then we have a yum repository all set up and ready to go for you. If you are viewing this wiki page on your development machine, you should be able to [click here for Fedora 20](http://www.galois.com/~awick/halvm-fedora/20/halvm-yum-repo-20-1.fc20.src.rpm) or [click here for Fedora 21](http://www.galois.com/~awick/halvm-fedora/21/halvm-yum-repo-21-1.fc21.src.rpm). Otherwise, you can download and install the package from the command line, as follows:
 
-     [halvm]
-     name = HaLVM Repository
-     baseurl = http://www.galois.com/~awick/halvm-xen-repo/
-     gpgcheck = 1
-     gpgkey = http://www.galois.com/~awick/halvm-xen-repo/RPM-GPG-KEY-HaLVM
-     enabled = 1
+For Fedora 20:
+
+     wget http://www.galois.com/~awick/halvm-fedora/20/halvm-yum-repo-20-1.fc20.src.rpm
+     yum install halvm-yum-repo-20-1.fc20.src.rpm
+
+For Fedora 21:
+
+     wget http://www.galois.com/~awick/halvm-fedora/21/halvm-yum-repo-21-1.fc21.src.rpm
+     yum install halvm-yum-repo-20-1.fc21.src.rpm
 
 Then run `yum update` and `yum install halvm-xen halvm-xen-devel`. Eventually we should probably put pre-packaged versions of the HALVM, there.
 
@@ -60,4 +63,3 @@ Once rebooted, you'll now have a version of Xen that's much handier for debuggin
 One way to verify that you have done all the preceding steps correctly is to run a HaLVM; somewhere in the output, you should see something like this:
 
      (d99) Starting 1-CPU HaLVM
-
