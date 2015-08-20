@@ -25,17 +25,17 @@ Why did you build the HaLVM?
 How to I get the HaLVM?
 -----------------------
 
-For those using Fedora, the easiest way to get started with the HaLVM is to add the official HaLVM repository to your `yum` configuration and download the pre-built Xen and HaLVM sources. If you are viewing this wiki page on your development machine, you should be able to [click here for Fedora 20](http://www.galois.com/~awick/halvm-fedora/20/halvm-yum-repo-20-1.fc20.src.rpm) or [click here for Fedora 21](http://www.galois.com/~awick/halvm-fedora/21/halvm-yum-repo-21-1.fc21.src.rpm). Otherwise, you can download and install the package from the command line, as follows:
+For those using Fedora, the easiest way to get started with the HaLVM is to add the official HaLVM repository to your `yum` configuration and download the pre-built Xen and HaLVM sources. If you are viewing this wiki page on your development machine, you should be able to [click here for Fedora 20](http://www.galois.com/~awick/halvm-fedora/20/halvm-yum-repo-20-1.fc20.noarch.rpm) or [click here for Fedora 21](http://www.galois.com/~awick/halvm-fedora/21/halvm-yum-repo-21-1.fc21.noarch.rpm). Otherwise, you can download and install the package from the command line, as follows:
 
 For Fedora 20:
 
-     wget http://www.galois.com/~awick/halvm-fedora/20/halvm-yum-repo-20-1.fc20.src.rpm
-     yum install halvm-yum-repo-20-1.fc20.src.rpm
+     wget http://www.galois.com/~awick/halvm-fedora/20/halvm-yum-repo-20-1.fc20.noarch.rpm
+     yum install halvm-yum-repo-20-1.fc20.noarch.rpm
 
 For Fedora 21:
 
-     wget http://www.galois.com/~awick/halvm-fedora/21/halvm-yum-repo-21-1.fc21.src.rpm
-     yum install halvm-yum-repo-20-1.fc21.src.rpm
+     wget http://www.galois.com/~awick/halvm-fedora/21/halvm-yum-repo-21-1.fc21.noarch.rpm
+     yum install halvm-yum-repo-20-1.fc21.noarch.rpm
 
 Then run `yum update` and `yum install halvm-xen halvm-xen-devel HaLVM`.
 
