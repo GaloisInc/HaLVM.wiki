@@ -35,7 +35,7 @@ For Fedora 20:
 For Fedora 21:
 
      wget http://www.galois.com/~awick/halvm-fedora/21/halvm-yum-repo-21-1.fc21.noarch.rpm
-     yum install halvm-yum-repo-20-1.fc21.noarch.rpm
+     yum install halvm-yum-repo-21-1.fc21.noarch.rpm
 
 Then run `yum update` and `yum install halvm-xen halvm-xen-devel HaLVM`.
 
