@@ -37,6 +37,11 @@ For Fedora 21:
      wget http://www.galois.com/~awick/halvm-fedora/21/halvm-yum-repo-21-1.fc21.noarch.rpm
      yum install halvm-yum-repo-21-1.fc21.noarch.rpm
 
+For Fedora 22:
+
+     wget http://www.galois.com/~awick/halvm-fedora/22/halvm-yum-repo-22-1.fc22.noarch.rpm
+     yum install halvm-yum-repo-22-1.fc22.noarch.rpm
+
 Then run `yum update` and `yum install halvm-xen halvm-xen-devel HaLVM`.
 
 We are working on similar pre-built binaries for Debian.
