@@ -55,7 +55,7 @@ What do I do with it? What can I do with it?
 
 Whatever you want, really. We started out using it as a platform for playing around with operating system design, and then later started thinking about how to use it for network services. Perhaps you want to write a cool network appliance for your company. Perhaps a tiny random number server for your company? Perhaps an interesting and complicated web service? Possibly even a little interpreter for doing cool things. All these are possible, and more.
 
-The HaLVM comes with an array of examples and test cases, located in the `static-bits/examples` directory of the main HaLVM tree. These may be a good place to start. In addition, we recommend checking out the library documentation for the HaLVM-specific libraries.
+The HaLVM comes with an array of examples and test cases, located in the `examples` directory of the main HaLVM tree. These may be a good place to start (you may need to install the package `openssl-static` to compile all of the examples). In addition, we recommend checking out the library documentation for the HaLVM-specific libraries.
 
 Finally, we strongly recommend you at least flip on the `verbose` option for your hypervisor, as described in the section [[SupportedSystems]]. This makes debugging much easier. 
 
