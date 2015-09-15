@@ -42,7 +42,7 @@ For Fedora 22:
      wget http://www.galois.com/~awick/halvm-fedora/22/halvm-yum-repo-22-1.fc22.noarch.rpm
      yum install halvm-yum-repo-22-1.fc22.noarch.rpm
 
-Then run `yum update` and `yum install halvm-xen halvm-xen-devel HaLVM`.
+Then run `yum update` and `yum install halvm-xen halvm-xen-devel HaLVM`. After installing these packages, reboot Fedora using the Xen Hypervisor option in the bootloader.
 
 We are working on similar pre-built binaries for Debian.
 
