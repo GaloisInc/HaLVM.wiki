@@ -54,7 +54,7 @@ If you're using Fedora 21 / Xen 4.4.1+, then you need to add this line to `/etc/
 
 Then regenerate your grub configuration. Typically, this is the command you want, but consult your operating system's documentation to be sure:
 
-     % grub2-mkconfig -o /boot/grub/grub.cfg
+     % grub2-mkconfig -o /boot/grub2/grub.cfg
  
 Once rebooted, you'll now have a version of Xen that's much handier for debugging. Using the HaLVM function `writeDebugConsole` will do a (mostly) buffer-free write to an internal log, which you can access via the Xen command:
 
