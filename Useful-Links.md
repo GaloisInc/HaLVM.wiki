@@ -1,6 +1,7 @@
 ### Official development repos
 * HaLVM [Main repo](https://github.com/GaloisInc/HaLVM)
-* HaLVM [GHC repo](https://github.com/GaloisInc/halvm-ghc), note the branch
+* HaLVM [GHC repo](https://github.com/GaloisInc/halvm-ghc)
+* HaLVM [GHC's `base` boot-package](https://github.com/GaloisInc/halvm-base)
 * [MiniLibC repo](https://github.com/GaloisInc/minlibc)
 * [HaLFS repo](https://github.com/GaloisInc/halfs)
 * [network-hans](https://github.com/GaloisInc/network-hans), some interfaces for networking
