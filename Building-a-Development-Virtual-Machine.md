@@ -6,6 +6,8 @@ This guide will walk you through building a virtual machine in which to develop 
 
 This guide was used to build the virtual machine distributed to those attending the ["Introduction to Unikernels with the HaLVM" workshop](http://www.thestrangeloop.com/2015/an-introduction-to-unikernels-with-the-halvm.html), given at [StrangeLoop](http://www.thestrangeloop.com/index.html) 2015.
 
+**Note**: This whole process will take at least a couple hours with a reasonably fast network connection and disk.
+
 ## Step #1: Set up the Virtual Machine Container
 
 ### Creating the New Virtual Machine in VMWare
@@ -117,16 +119,88 @@ Next, let's get Xen and the HaLVM installed.
 First, let's tell our Fedora system about the HaLVM public repos.
 
 ```
-     wget http://www.galois.com/~awick/halvm-fedora/21/halvm-yum-repo-21-1.fc21.noarch.rpm
-     sudo yum install halvm-yum-repo-21-1.fc21.noarch.rpm
+wget http://www.galois.com/~awick/halvm-fedora/21/halvm-yum-repo-21-1.fc21.noarch.rpm
+sudo yum install halvm-yum-repo-21-1.fc21.noarch.rpm
 ```
 
 Second, let's update our system, and coincidentally learn about the HaLVM stuff.
 
 ```
-     sudo yum update
+sudo yum update
 ```
 
 You will have a lot of stuff to update. Sorry. This is the downside of DVD installs. Accept it, and prepare to wait awhile. Dum de dum.
 
-Yay, we're all up to date. 
+Yay, we're all up to date. I usually reboot at this stage. It's probably not necessary, but it makes me feel all warm and safe.
+
+Now let's install the HaLVM and a slightly modified version of Xen:
+
+```
+sudo yum erase xen-libs
+sudo yum install gcc HaLVM halvm-xen
+```
+
+Why a modified version of Xen? Debugging. The stock version of Xen that comes with Fedora has certain low-level debugging capabilities disabled, as they add some bulk and slowdown to the whole system. The `halvm-xen` version of Xen has been modified to enable those features, which allows for us to use (with some boot flags) a very reliable output mechanism for debugging.
+
+Before we reboot -- yes, we're about to reboot again -- let's set up that boot flag I just mentioned. Open up `/etc/default/grub` with your favorite editor, with `sudo`, and add the following line:
+
+```
+GRUB_CMDLINE_XEN="console_to_ring loglvl=all guest_loglvl=all"
+```
+
+While you're at it, find the line that starts with `GRUB_DEFAULT`, and change it to:
+
+```
+GRUB_DEFAULT='Fedora, with Xen hypervisor'
+```
+
+Then update the boot loader:
+
+```
+sudo grub2-mkconfig -o /boot/grub2/grub.cfg
+```
+
+... and now we reboot!
+
+### Validate that Xen Works
+
+After you've rebooted, which hopefully went smoothly, let's just triple check everything's working. Open a terminal. First, try this command:
+
+```
+sudo xl list
+```
+
+This gives you a list of all the Xen virtual machines running in your virtual machine. It should just list Dom0, and look something like this:
+
+```
+Name                               ID    Mem VCPUs    State   Time(s)
+Domain-0                            0   3918     1   r----       42.7
+```
+
+If you get an error, then something went wrong. Maybe go back and see if you missed a step somewhere?
+
+If that works, that means Xen is installed. Let's just triple-check the debugging options worked. Type the following command:
+
+```
+sudo xl dmesg
+```
+
+If the very end of this log looks like a Fedora console login prompt, then everything went fine. Next step, let's try a HaLVM example and see if it works. First, let's put the HaLVM examples somewhere more convenient:
+
+```
+cp -r /usr/share/HaLVM-2.0.0/examples halvm-examples
+```
+
+Then let's try a very simple one:
+
+```
+cd halvm-examples/Core/Hello
+make run
+```
+
+This should run ... but it might not. Pretty regularly the first virtual machine that you try to run will fail, for no good reason. The usual error message is "failed to free memory for the domain." If that happens, just try `make run` again.
+
+
+
+
+
