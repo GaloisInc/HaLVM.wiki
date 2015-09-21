@@ -78,7 +78,7 @@ When its done, the "Quit" button will appear on the bottom right. Click it. Just
 
 ## The First Boot (into Fedora)
 
-Now Fedora will boot from your hard drive. This is great. It will boot you to a log in screen. Do so.
+Now Fedora will boot from your hard drive. This is great. It will boot you to a log in screen. Do so with the password you configured during installation (`halvmdevel` for workshop images).
 
 It will ask you for your preferred language and keyboard layout, and try to connect to all your accounts. I suggest doing the first two and skipping the last. Finally, click "Start using Fedora."
 
@@ -103,7 +103,7 @@ This is a bad idea, from a security perspective. So you might not want to do thi
 Use your favorite editor to open `/etc/sudoers`:
 
 ```
-sudo vim /etc/sudoers
+sudo EDITOR=vim visudo
 ```
 
 Search down for "%wheel ALL=(ALL) ALL". Right below this line, add the following:
@@ -116,11 +116,11 @@ Search down for "%wheel ALL=(ALL) ALL". Right below this line, add the following
 
 Next, let's get Xen and the HaLVM installed.
 
-First, let's tell our Fedora system about the HaLVM public repos.
+First, let's tell our Fedora system about the HaLVM public repos. Be sure to replace `2X` in the commands below with the appropriate Fedora version number:
 
 ```
-wget http://www.galois.com/~awick/halvm-fedora/21/halvm-yum-repo-21-1.fc21.noarch.rpm
-sudo yum install halvm-yum-repo-21-1.fc21.noarch.rpm
+wget http://www.galois.com/~awick/halvm-fedora/2X/halvm-yum-repo-2X-1.fc2X.noarch.rpm
+sudo yum install halvm-yum-repo-2X-1.fc2X.noarch.rpm
 ```
 
 Second, let's update our system, and coincidentally learn about the HaLVM stuff.
