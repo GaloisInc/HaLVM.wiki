@@ -68,9 +68,9 @@ Finally, click on "Begin Installation."
 
 While it's installing, you have the option to set the root password and create a default user. You should do both of these things by clicking on the items and then clicking done. The warning icons will go away once you've set things up.
 
-For the workshop VMs, I've set up the user as "HaLVM Developer" with the username "halvm" and password "halvmdevel." You will have to click "Done" twice if you use the same password, because it's very lame and Fedora does not approve. Before you do, though, uou should make sure to check the "Make this user administrator" box if you want to avoid a lot of headaches.
+For the workshop VMs, I've set up the user as "HaLVM Developer" with the username `halvm` and password `halvmdevel`. You will have to click "Done" twice if you use the same password, because it's very weak and Fedora does not approve. Before you do, though, uou should make sure to check the "Make this user administrator" box if you want to avoid a lot of headaches.
 
-The root password is also "halvmdevel." Shhhhhhh.
+The root password is also `halvmdevel`. Shhhhhhh.
 
 Now you wait for the software to complete installing. Dum de dum.
 
