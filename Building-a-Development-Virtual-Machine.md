@@ -112,7 +112,7 @@ Search down for "%wheel ALL=(ALL) ALL". Right below this line, add the following
 %wheel  ALL=(ALL)       NOPASSWD: /usr/sbin/xl, /usr/sbin/gdbsx
 ```
 
-### Install Xen and the HaLVM
+## Install Xen and the HaLVM
 
 Next, let's get Xen and the HaLVM installed.
 
@@ -137,7 +137,7 @@ Now let's install the HaLVM and a slightly modified version of Xen:
 
 ```
 sudo yum erase xen-libs
-sudo yum install gcc HaLVM halvm-xen
+sudo yum install gcc HaLVM-gmp halvm-xen
 ```
 
 Why a modified version of Xen? Debugging. The stock version of Xen that comes with Fedora has certain low-level debugging capabilities disabled, as they add some bulk and slowdown to the whole system. The `halvm-xen` version of Xen has been modified to enable those features, which allows for us to use (with some boot flags) a very reliable output mechanism for debugging.
@@ -162,7 +162,7 @@ sudo grub2-mkconfig -o /boot/grub2/grub.cfg
 
 ... and now we reboot!
 
-### Validate that Xen Works
+## Validate that Xen Works
 
 After you've rebooted, which hopefully went smoothly, let's just triple check everything's working. Open a terminal. First, try this command:
 
@@ -198,9 +198,96 @@ cd halvm-examples/Core/Hello
 make run
 ```
 
-This should run ... but it might not. Pretty regularly the first virtual machine that you try to run will fail, for no good reason. The usual error message is "failed to free memory for the domain." If that happens, just try `make run` again.
+This should run ... but it might not. Pretty regularly the first virtual machine that you try to run will fail, for no good reason. The usual error message is "failed to free memory for the domain." If that happens, just try `make run` again. If it is successful, you'll see something like this:
 
+```
+(d2) Starting 1-CPU HaLVM
+(d2) init_sp: 0x00000000004aa000
+(d2) self:    0x00000000004a9f6e
+(XEN) grant_table.c:1249:d2 Expanding dom (2) grant table from (4) to (32) frames.
+(d2) Hello
+(d2) Exit called with 0
+```
 
+Oh. One last thing:
 
+```
+halvm-cabal update
+```
 
+## Setting Up The Bridge
+
+You now have a working Xen installation and a working HaLVM, and everything is good for the moment. However, you are going to run into trouble as soon as you try to build or run a HaLVM that requires networking. This is because Xen expects to attach new, virtual network devices to a Dom0 bridge called `xenbr0`, and we haven't told it about this.
+
+I'm going to walk through the graphical method for doing this, because I find it slightly more reliable. But rest assured their are command line tools for this, as well. Briefly, what we're going to do is create a new bridge called `xenbr0`, make sure that the STP protocol is turned off, make sure that your Internet-facing Ethernet card is attached to it, and then make sure that all of this happens on every boot.
+
+So, to start, click on the little icon in the upper right that I _think_ is supposed to resemble a CAT5 jack. This should show you something with volume controls on top, two Ethernet devices listed, and buttons at the bottom showing a couple tools, a lock, and a power icon. Click on the tool button, which will bring up your Settings window. Click on "Network."
+
+On the left side, click on the "+". Tell it you want a new "Bridge." You can give it whatever "Connection Name" you want (I like the uninventive "xenbr0"). You **must** set the "Interface Name:" to "xenbr0". Uncheck the checkbox that says "Enable STP (Spanning Tree Protocol)". (Note: The STP is actually fairly important in most networks, because it checks to make sure that you don't introduce cycles in your bridges. However, we're going to be careful, and we would like to avoid the long delay it introduces when you add new cards to the bridge.)
+
+Next, we want to add a network card to our bridge. Click the "Add" button in the middle right, and select "Ethernet" and "Create" when it asks. In the resultant window, there'll be a "Device MAC address" thing. You should be able to select your publicly-routed Ethernet card here. In my VMs, this is pretty reliably "eno16777728". However, you may want to temporarily save your work so you can go inspect IP addresses and validate this. (If you do, you can get back to where you are by selecting the bridge and clicking the little gear button on the bottom right.)
+
+Select the "General" tab, and check "Automatically connect to this network when it is available."
+
+Save those changes with "Save", and then save the whole bridge configuration with "Save."
+
+Now, select the ethernet card you just added to the bridge, and turn it "Off." Then, use the gear button on the bottom right to configure it, and under "Identity," uncheck "Connect automatically."
+
+Reboot.
+
+Step #1: Use Firefox or some other tool to make sure that you've retained your connection to the Internet.
+
+Step #2: Go back to the Network Settings thing, and make sure that your new bridge now has a legit-looking Ethernet address and lists your network card as a bridge slave.
+
+If you've done all this, you've made it through a major hurdle in setting up these machines. Pat yourself on the back.
+
+## Extending the Install
+
+Now that you've got a basic HaLVM development environment, there are a few things you might want to do to make giving your workshop a little easier: Installing some basic stuff for the web server example, installing some basic stuff for TLS, and installing a basic linux disk to help people understand the Xen tools.
+
+### Prepping for the Web Server
+
+First, this is basically a revisit of [this wiki page](HaLVM-Web-Server-Quick-Start). It's probably more likely I'll update that page than this one, so you might want to check there if anything goes wrong. That being said:
+
+Pull and install HaNS:
+
+> git clone https://github.com/GaloisInc/HaNS
+
+> cd HaNS
+
+> halvm-cabal install
+
+Then pull and install network-hans:
+
+> git clone https://github.com/GaloisInc/network-hans
+
+> cd network-hans
+
+> halvm-cabal install
+
+Then pull and install Adam's version of HTTP. Which should be pushed upstream at some point:
+
+> git clone https://github.com/acw/HTTP
+
+> cd HTTP
+
+> halvm-cabal install
+
+Then install blaze-html, which might just install:
+
+> halvm-cabal install blaze-html
+
+### Prepping for TLS
+
+> git clone https://github.com/vincenthz/hs-certificate
+> cd hs-certificate/x509
+> halvm-cabal install
+> cd ../x509-store
+> halvm-cabal install
+> cd ../x509-validation
+> halvm-cabal install
+> cd ../..
+> git clone https://github.com/acw/hs-tls
+> cd hs-tls/core
+> halvm-cabal install -f-network -fhans
 
