@@ -251,43 +251,48 @@ First, this is basically a revisit of [this wiki page](HaLVM-Web-Server-Quick-St
 
 Pull and install HaNS:
 
-> git clone https://github.com/GaloisInc/HaNS
-
-> cd HaNS
-
-> halvm-cabal install
+```
+git clone https://github.com/GaloisInc/HaNS
+cd HaNS
+halvm-cabal install
+```
 
 Then pull and install network-hans:
 
-> git clone https://github.com/GaloisInc/network-hans
-
-> cd network-hans
-
-> halvm-cabal install
+```
+git clone https://github.com/GaloisInc/network-hans
+cd network-hans
+halvm-cabal install
+```
 
 Then pull and install Adam's version of HTTP. Which should be pushed upstream at some point:
 
-> git clone https://github.com/acw/HTTP
-
-> cd HTTP
-
-> halvm-cabal install
+```
+git clone https://github.com/acw/HTTP
+cd HTTP
+halvm-cabal install
+```
 
 Then install blaze-html, which might just install:
 
-> halvm-cabal install blaze-html
-
+```
+halvm-cabal install blaze-html
+```
 ### Prepping for TLS
 
-> git clone https://github.com/vincenthz/hs-certificate
-> cd hs-certificate/x509
-> halvm-cabal install
-> cd ../x509-store
-> halvm-cabal install
-> cd ../x509-validation
-> halvm-cabal install
-> cd ../..
-> git clone https://github.com/acw/hs-tls
-> cd hs-tls/core
-> halvm-cabal install -f-network -fhans
+```
+git clone https://github.com/vincenthz/hs-certificate
+cd hs-certificate/x509
+halvm-cabal install
+cd ../x509-store
+halvm-cabal install
+cd ../x509-validation
+halvm-cabal install
+cd ../..
+git clone https://github.com/acw/hs-tls
+cd hs-tls/core
+halvm-cabal install -f-network -fhans
+```
+
+### Creating a fedora boot disk
 
