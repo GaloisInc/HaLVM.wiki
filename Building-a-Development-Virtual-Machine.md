@@ -42,7 +42,7 @@ We're almost done now. Next step, click on "Hard Disk (IDE)". Give it more disk 
 
 "Show All" gets you back to the main menu once again.
 
-The last thing to do is figure out your source material for Fedora. The easiest way to do this is to get a DVD image from your local Fedora mirror. You can select Fedora 21 or 22, currently. Right now, we're still doing a lot of our work with 21, so we recommend that. Here's a [list of mirrors for Fedora 21](https://admin.fedoraproject.org/mirrormanager/mirrors/Fedora/21/x86_64), and here's a [list of mirrors for Fedora 22](https://admin.fedoraproject.org/mirrormanager/mirrors/Fedora/22/x86_64). The file you're looking for is `releases/2X/Images/Workstation/iso/Fedora-Live-Workstation-x86_64-21-5.iso`.
+The last thing to do is figure out your source material for Fedora. The easiest way to do this is to get a DVD image from your local Fedora mirror. You can select Fedora 21 or 22, currently. Right now, we're still doing a lot of our work with 21, so we recommend that. Here's a [list of mirrors for Fedora 21](https://admin.fedoraproject.org/mirrormanager/mirrors/Fedora/21/x86_64), and here's a [list of mirrors for Fedora 22](https://admin.fedoraproject.org/mirrormanager/mirrors/Fedora/22/x86_64). The file you're looking for is `releases/2X/Images/Workstation/iso/Fedora-Workstation-netinst-x86_64-2X.iso`.
 
 Download it. Use a local, fast mirror, because they're kind of big.
 
@@ -52,17 +52,13 @@ Once it's down, set it up as a CD: Click "CD/DVD (IDE)", pick "Choose a disk or 
 
 ## Running the Fedora Installer
 
-Now you're ready to go. Start your new VM using either the right click menu, toolbar, or menu item. Either hit return at the "Start Fedora Live" item, or just wait 10 seconds until the DVD boots.
-
-Wait for it to boot. Dum de dum.
-
-You should now get two options: "Try Fedora" or "Install to Hard Drive". You want "Install to Hard Drive."
-
-More waiting. Dum de dum.
+Now you're ready to go. Start your new VM using either the right click menu, toolbar, or menu item.
 
 Select your language, continue. Set your date, time, and time zone if you're not presently in US Pacific. Set your keyboard if you have a non-US keyboard.
 
 Next, click on "Installation Destination." Click on the drive. This _should_ allow some options at the bottom about partitioning, but I have to admit I find this UI a little buggy. I frequently have to exit out of this screen (via the "Done" button in the top left corner) and then try again. Anyways, once the UI elements are enabled, you probably don't want to change them. I leave it as "Automatically configure partitioning.", and I do not check the additional space checkbox. So, at this point, click "Done" (top left corner). The warning icon over "Installation Destination" should go away. Eventually. Again, the UI is a little sluggish.
+
+Once the option to choose packages becomes available, click it and select "Minimal Installation" on the left-hand side, and then click "Done" in the top left corner.
 
 Finally, click on "Network & Hostname". I like to change the hostname to something inventive. Like "halvm-devel.galois.com" (if I'm working) or "halvm-devel.uhsure.com" (if I'm not). You should pick something fun, then click "Done" (top left corner, again).
 
@@ -82,16 +78,30 @@ When its done, the "Quit" button will appear on the bottom right. Click it. Just
 
 Now Fedora will boot from your hard drive. This is great. It will boot you to a log in screen. Do so with the password you configured during installation (`halvmdevel` for workshop images).
 
-It will ask you for your preferred language and keyboard layout, and try to connect to all your accounts. I suggest doing the first two and skipping the last. Finally, click "Start using Fedora."
+### Optional: Connect via SSH for Better Terminal
 
-Close the "Getting Started" thing. Or run through it. Your option.
+While you can complete the rest of this guide with the console of the VM, without a GUI desktop our options for pleasant terminal use, including copying and pasting some of the commands in the rest of this guide, are limited. Fortunately even the Fedora minimal installation comes with an SSH server ready to go, we need only figure out how to reach it. At the console, run `ifconfig` and look for the IP address in the `inet` field of the result:
+
+```
+$ sudo yum install net-tools
+$ ifconfig
+enp0s3: flags=4163<UP,BROADCAST,RUNNING,MULTICAST>  mtu 1500
+        inet 192.168.XXX.YYY  netmask 255.255.254.0  broadcast 192.168.41.255
+...
+```
+
+Then, on your host machine in a nicer terminal emulator, connect to that IP address as the `halvm` user:
+
+```
+$ ssh halvm@192.168.XXX.YYY
+```
 
 ### Install the Bare Minimum Utilities
 
-Open a terminal, by clicking the "Activities" button in the top left, typing "Terminal", and then clicking the item. This is where I install `sudo` plus my favorite editor, `vim`. If you use some other editor, you should install that at this point:
+From a terminal, I install `sudo` plus my favorite editor, `vim`. If you use some other editor, you should install that at this point:
 
 ```
-sudo yum install sudo vim
+$ sudo yum install sudo vim
 ```
 
 It will ask you for your password. It may spew some "Not Found" errors, which you can ignore. Tell it that what it's going to install is OK, and let's get on with our lives.
@@ -105,7 +115,7 @@ This is a bad idea, from a security perspective. So you might not want to do thi
 Use your favorite editor to open `/etc/sudoers`:
 
 ```
-sudo EDITOR=vim visudo
+$ sudo EDITOR=vim visudo
 ```
 
 Search down for "%wheel ALL=(ALL) ALL". Right below this line, add the following:
@@ -121,25 +131,21 @@ Next, let's get Xen and the HaLVM installed.
 First, let's tell our Fedora system about the HaLVM public repos. Be sure to replace `2X` in the commands below with the appropriate Fedora version number:
 
 ```
-wget http://www.galois.com/~awick/halvm-fedora/2X/halvm-yum-repo-2X-1.fc2X.noarch.rpm
-sudo yum install halvm-yum-repo-2X-1.fc2X.noarch.rpm
+$ sudo yum install wget
+$ wget http://www.galois.com/~awick/halvm-fedora/2X/halvm-yum-repo-2X-1.fc2X.noarch.rpm
+$ sudo yum install halvm-yum-repo-2X-1.fc2X.noarch.rpm
 ```
 
 Second, let's update our system, and coincidentally learn about the HaLVM stuff.
 
 ```
-sudo yum update
+$ sudo yum update
 ```
-
-You will have a lot of stuff to update. Sorry. This is the downside of DVD installs. Accept it, and prepare to wait awhile. Dum de dum.
-
-Yay, we're all up to date. I usually reboot at this stage. It's probably not necessary, but it makes me feel all warm and safe.
 
 Now let's install the HaLVM and a slightly modified version of Xen:
 
 ```
-sudo yum erase xen-libs
-sudo yum install gcc HaLVM-gmp halvm-xen
+$ sudo yum install gcc HaLVM-gmp halvm-xen
 ```
 
 Why a modified version of Xen? Debugging. The stock version of Xen that comes with Fedora has certain low-level debugging capabilities disabled, as they add some bulk and slowdown to the whole system. The `halvm-xen` version of Xen has been modified to enable those features, which allows for us to use (with some boot flags) a very reliable output mechanism for debugging.
@@ -159,7 +165,7 @@ GRUB_DEFAULT='Fedora, with Xen hypervisor'
 Then update the boot loader:
 
 ```
-sudo grub2-mkconfig -o /boot/grub2/grub.cfg
+$ sudo grub2-mkconfig -o /boot/grub2/grub.cfg
 ```
 
 ... and now we reboot!
@@ -169,7 +175,7 @@ sudo grub2-mkconfig -o /boot/grub2/grub.cfg
 After you've rebooted, which hopefully went smoothly, let's just triple check everything's working. Open a terminal. First, try this command:
 
 ```
-sudo xl list
+$ sudo xl list
 ```
 
 This gives you a list of all the Xen virtual machines running in your virtual machine. It should just list Dom0, and look something like this:
@@ -184,20 +190,20 @@ If you get an error, then something went wrong. Maybe go back and see if you mis
 If that works, that means Xen is installed. Let's just triple-check the debugging options worked. Type the following command:
 
 ```
-sudo xl dmesg
+$ sudo xl dmesg
 ```
 
 If the very end of this log looks like a Fedora console login prompt, then everything went fine. Next step, let's try a HaLVM example and see if it works. First, let's put the HaLVM examples somewhere more convenient:
 
 ```
-cp -r /usr/share/HaLVM-2.0.0/examples halvm-examples
+$ cp -r /usr/share/HaLVM-2.0.0/examples halvm-examples
 ```
 
 Then let's try a very simple one:
 
 ```
-cd halvm-examples/Core/Hello
-make run
+$ cd halvm-examples/Core/Hello
+$ make run
 ```
 
 This should run ... but it might not. Pretty regularly the first virtual machine that you try to run will fail, for no good reason. The usual error message is "failed to free memory for the domain." If that happens, just try `make run` again. If it is successful, you'll see something like this:
@@ -214,32 +220,64 @@ This should run ... but it might not. Pretty regularly the first virtual machine
 Oh. One last thing:
 
 ```
-halvm-cabal update
+$ halvm-cabal update
 ```
 
 ## Setting Up The Bridge
 
 You now have a working Xen installation and a working HaLVM, and everything is good for the moment. However, you are going to run into trouble as soon as you try to build or run a HaLVM that requires networking. This is because Xen expects to attach new, virtual network devices to a Dom0 bridge called `xenbr0`, and we haven't told it about this.
 
-I'm going to walk through the graphical method for doing this, because I find it slightly more reliable. But rest assured their are command line tools for this, as well. Briefly, what we're going to do is create a new bridge called `xenbr0`, make sure that the STP protocol is turned off, make sure that your Internet-facing Ethernet card is attached to it, and then make sure that all of this happens on every boot.
+Briefly, what we're going to do is create a new bridge called `xenbr0`, make sure that the STP protocol is turned off, make sure that your Internet-facing Ethernet card is attached to it, and then make sure that all of this happens on every boot.
 
-So, to start, click on the little icon in the upper right that I _think_ is supposed to resemble a CAT5 jack. This should show you something with volume controls on top, two Ethernet devices listed, and buttons at the bottom showing a couple tools, a lock, and a power icon. Click on the tool button, which will bring up your Settings window. Click on "Network."
+So, to start, make sure the network service is on and will stay on through reboots:
 
-On the left side, click on the "+". Tell it you want a new "Bridge." You can give it whatever "Connection Name" you want (I like the uninventive "xenbr0"). You **must** set the "Interface Name:" to "xenbr0". Uncheck the checkbox that says "Enable STP (Spanning Tree Protocol)". (Note: The STP is actually fairly important in most networks, because it checks to make sure that you don't introduce cycles in your bridges. However, we're going to be careful, and we would like to avoid the long delay it introduces when you add new cards to the bridge.)
+```
+$ sudo chkconfig network on
+```
 
-Next, we want to add a network card to our bridge. Click the "Add" button in the middle right, and select "Ethernet" and "Create" when it asks. In the resultant window, there'll be a "Device MAC address" thing. You should be able to select your publicly-routed Ethernet card here. In my VMs, this is pretty reliably "eno16777728". However, you may want to temporarily save your work so you can go inspect IP addresses and validate this. (If you do, you can get back to where you are by selecting the bridge and clicking the little gear button on the bottom right.)
+Now create the configuration file for the bridge:
 
-Select the "General" tab, and check "Automatically connect to this network when it is available."
+```
+$ sudo vim /etc/sysconfig/network-scripts/ifcfg-xenbr0
+```
 
-Save those changes with "Save", and then save the whole bridge configuration with "Save."
+Use your editor to add the following contents to the configuration:
 
-Now, select the ethernet card you just added to the bridge, and turn it "Off." Then, use the gear button on the bottom right to configure it, and under "Identity," uncheck "Connect automatically."
+```
+DEVICE=xenbr0
+TYPE=Bridge
+BOOTPROTO=dhcp
+ONBOOT=yes
+DELAY=0
+NM_CONTROLLED=no
+```
 
-Reboot.
+Next, we want to add a network card to our bridge. First, we need to find the name of the interface:
 
-Step #1: Use Firefox or some other tool to make sure that you've retained your connection to the Internet.
+```
+$ sudo yum install net-tools # if you haven't already done so above
+$ ifconfig
+```
 
-Step #2: Go back to the Network Settings thing, and make sure that your new bridge now has a legit-looking Ethernet address and lists your network card as a bridge slave.
+Look for the interface with the MAC address that matches your externally-visible network interface (you can see this in the advanced settings of the VM). In my VMs, this is pretty reliably `eno16777728`. Edit the configuration file for that interface...
+
+```
+$ sudo vim /etc/sysconf/network-scripts/ifcfg-eno16777728
+```
+
+... and add the following lines:
+
+```
+BRIDGE=xenbr0
+NM_CONTROLLED=no
+```
+
+Now restart the network service, and ping a friendly outside address to make sure you still have access to the wider Internet:
+
+```
+$ sudo systemctl restart network.service
+$ ping galois.com
+```
 
 If you've done all this, you've made it through a major hurdle in setting up these machines. Pat yourself on the back.
 
@@ -251,49 +289,51 @@ Now that you've got a basic HaLVM development environment, there are a few thing
 
 First, this is basically a revisit of [this wiki page](HaLVM-Web-Server-Quick-Start). It's probably more likely I'll update that page than this one, so you might want to check there if anything goes wrong. That being said:
 
-Pull and install HaNS:
+Pull and install `HaNS`:
 
 ```
-git clone https://github.com/GaloisInc/HaNS
-cd HaNS
-halvm-cabal install
+$ sudo yum install git
+$ git clone https://github.com/GaloisInc/HaNS
+$ cd HaNS
+$ halvm-cabal install
 ```
 
-Then pull and install network-hans:
+Then pull and install `network-hans`:
 
 ```
-git clone https://github.com/GaloisInc/network-hans
-cd network-hans
-halvm-cabal install
+$ git clone https://github.com/GaloisInc/network-hans
+$ cd network-hans
+$ halvm-cabal install
 ```
 
-Then pull and install Adam's version of HTTP. Which should be pushed upstream at some point:
+Then pull and install Adam's version of `HTTP`. Which should be pushed upstream at some point:
 
 ```
-git clone https://github.com/acw/HTTP
-cd HTTP
-halvm-cabal install
+$ git clone https://github.com/acw/HTTP
+$ cd HTTP
+$ halvm-cabal install
 ```
 
-Then install blaze-html, which might just install:
+Then install `blaze-html`, which might just install:
 
 ```
-halvm-cabal install blaze-html
+$ halvm-cabal install blaze-html
 ```
+
 ### Prepping for TLS
 
 ```
-git clone https://github.com/vincenthz/hs-certificate
-cd hs-certificate/x509
-halvm-cabal install
-cd ../x509-store
-halvm-cabal install
-cd ../x509-validation
-halvm-cabal install
-cd ../..
-git clone https://github.com/acw/hs-tls
-cd hs-tls/core
-halvm-cabal install -f-network -fhans
+$ git clone https://github.com/vincenthz/hs-certificate
+$ cd hs-certificate/x509
+$ halvm-cabal install
+$ cd ../x509-store
+$ halvm-cabal install
+$ cd ../x509-validation
+$ halvm-cabal install
+$ cd ../..
+$ git clone https://github.com/acw/hs-tls
+$ cd hs-tls/core
+$ halvm-cabal install -f-network -fhans
 ```
 
 ### Creating a fedora boot disk
