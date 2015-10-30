@@ -7,6 +7,13 @@
 * [network-hans](https://github.com/GaloisInc/network-hans), some interfaces for networking
 * [HaNS network stack](https://github.com/GaloisInc/HaNS)
 
+### Pre-built Resource
+* [A complete fedora virtual box image with compiled development environment](https://goo.gl/jHuKqM)
+    + size: 4GB
+    + username: root
+    + password: 123
+    + if debug message is not working correctly, you should change the `/etc/default/grub`, in which there "GRUB_CMDLINE_XEN"­ option line should be corrected to `GRUB_CMDLINE_XEN="­loglvl=all guest_loglvl=all sync_console console_to_ring"`. After that, `grub2-mkconfig -o /boot/grub2/grub.cfg` and `reboot` will be fine
+
 ### Knowledge base
 * [Official wiki on GitHub](https://github.com/GaloisInc/HaLVM/wiki)
 * [Slide about HaLVM in 2012](http://www.slideshare.net/xen_com_mgr/the-halvm-a-simple-platform-for-simple-platforms)
