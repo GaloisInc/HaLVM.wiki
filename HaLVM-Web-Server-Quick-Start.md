@@ -10,11 +10,13 @@ Then run:
 
 > git clone https://github.com/GaloisInc/HaLVM.git
 
+> cd HalVM
+
 > git submodule update --init --recursive
 
 > autoconf
 
-> configure --enable-gmp --prefix=`pwd`/dist
+> ./configure --enable-gmp --prefix=`pwd`/dist
 
 > make
 
