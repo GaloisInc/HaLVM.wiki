@@ -10,7 +10,7 @@ Then run:
 
 > git clone https://github.com/GaloisInc/HaLVM.git
 
-> cd HalVM
+> cd HaLVM
 
 > git submodule update --init --recursive
 
