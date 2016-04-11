@@ -25,24 +25,17 @@ Why did you build the HaLVM?
 How to I get the HaLVM?
 -----------------------
 
-For those using Fedora, the easiest way to get started with the HaLVM is to add the official HaLVM repository to your `yum` configuration and download the pre-built Xen and HaLVM sources. If you are viewing this wiki page on your development machine, you should be able to [click here for Fedora 20](http://www.galois.com/~awick/halvm-fedora/20/halvm-yum-repo-20-1.fc20.noarch.rpm) or [click here for Fedora 21](http://www.galois.com/~awick/halvm-fedora/21/halvm-yum-repo-21-1.fc21.noarch.rpm). Otherwise, you can download and install the package from the command line, as follows:
-
-For Fedora 20:
-
-     wget http://www.galois.com/~awick/halvm-fedora/20/halvm-yum-repo-20-1.fc20.noarch.rpm
-     yum install halvm-yum-repo-20-1.fc20.noarch.rpm
-
-For Fedora 21:
-
-     wget http://www.galois.com/~awick/halvm-fedora/21/halvm-yum-repo-21-1.fc21.noarch.rpm
-     yum install halvm-yum-repo-21-1.fc21.noarch.rpm
+For those using Fedora, the easiest way to get started with the HaLVM is to add the official HaLVM repository to your `yum` configuration and download the pre-built Xen and HaLVM sources. If you are viewing this wiki page on your development machine, you should be able to [click here for Fedora 22](http://repos.halvm.org/22/x86_64/halvm-yum-repo-22-2.fc22.noarch.rpm) or [click here for Fedora 23](http://repos.halvm.org/23/halvm-yum-repo-23-2.fc23.noarch.rpm). Otherwise, you can download and install the package from the command line, as follows:
 
 For Fedora 22:
+ 
+     dnf install http://repos.halvm.org/22/x86_64/halvm-yum-repo-22-2.fc22.noarch.rpm
 
-     wget http://www.galois.com/~awick/halvm-fedora/22/halvm-yum-repo-22-1.fc22.noarch.rpm
-     yum install halvm-yum-repo-22-1.fc22.noarch.rpm
+For Fedora 23:
 
-Then run `yum update` and `yum install halvm-xen halvm-xen-devel HaLVM`. After installing these packages, reboot Fedora using the Xen Hypervisor option in the bootloader.
+     dnf install http://repos.halvm.org/23/x86_64/halvm-yum-repo-23-2.fc23.noarch.rpm    
+
+Then run `dnf update` and `dnf install halvm-xen halvm-xen-devel HaLVM`. After installing these packages, reboot Fedora using the Xen Hypervisor option in the bootloader.
 
 We are working on similar pre-built binaries for Debian.
 
