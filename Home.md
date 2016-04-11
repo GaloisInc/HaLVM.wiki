@@ -25,7 +25,7 @@ Why did you build the HaLVM?
 How to I get the HaLVM?
 -----------------------
 
-For those using Fedora, the easiest way to get started with the HaLVM is to add the official HaLVM repository to your `yum` configuration and download the pre-built Xen and HaLVM sources. If you are viewing this wiki page on your development machine, you should be able to [click here for Fedora 22](http://repos.halvm.org/22/x86_64/halvm-yum-repo-22-2.fc22.noarch.rpm) or [click here for Fedora 23](http://repos.halvm.org/23/halvm-yum-repo-23-2.fc23.noarch.rpm). Otherwise, you can download and install the package from the command line, as follows:
+For those using Fedora, the easiest way to get started with the HaLVM is to add the official HaLVM repository to your `yum` configuration and download the pre-built Xen and HaLVM sources. If you are viewing this wiki page on your development machine, you should be able to [click here for Fedora 22](http://repos.halvm.org/22/x86_64/halvm-yum-repo-22-2.fc22.noarch.rpm) or [click here for Fedora 23](http://repos.halvm.org/23/x86_64/halvm-yum-repo-23-2.fc23.noarch.rpm). Otherwise, you can download and install the package from the command line, as follows:
 
 For Fedora 22:
  
