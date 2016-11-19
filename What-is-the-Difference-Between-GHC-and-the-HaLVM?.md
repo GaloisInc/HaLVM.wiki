@@ -131,7 +131,7 @@ make
 make install
 ```
 
-  * Our port of GHC, [halvm-ghc](http://github.com/GaloisInc/HaLVM). Note that we put all of our work in the `halvm` branch of that repository, because we want to leave `master` and the other branches untainted for merging reasons. This submodule gets put into `<topdir>/halvm-ghc`.
+  * Our port of GHC, [halvm-ghc](https://github.com/GaloisInc/halvm-ghc). Note that we put all of our work in the `halvm` branch of that repository, because we want to leave `master` and the other branches untainted for merging reasons. This submodule gets put into `<topdir>/halvm-ghc`.
 
   * A link to the [Julia](http://github.com/JuliaLang) project's [openlibm](http://github.com/JuliaLang/openlibm). This submodule gets put into `<topdir>/src/openlibm`.
 
