@@ -34,6 +34,8 @@ Final step, let's get the HaLVM in your path:
 
 Now we have some tricksy bits, largely because not everything's been pushed to Hackage properly. Soon, though, and then this section will be very short.
 
+NOTE: if some `*.so` is missing during installation, try this: `export LD_LIBRARY_PATH=/usr/local/lib/HaLVM-X.X.X/lib`
+
 Pull and install HaNS:
 
 > git clone https://github.com/GaloisInc/HaNS
@@ -49,6 +51,8 @@ Then pull and install network-hans:
 > cd network-hans
 
 > halvm-cabal install
+
+> halvm-cabal install --disable-split-objs # only if the above one is stuck somewhere....
 
 Then pull and install Adam's version of HTTP. Which should be pushed upstream at some point:
 
