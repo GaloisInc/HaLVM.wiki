@@ -25,15 +25,15 @@ Why did you build the HaLVM?
 How to I get the HaLVM?
 -----------------------
 
-For those using Fedora, the easiest way to get started with the HaLVM is to add the official HaLVM repository to your `yum` configuration and download the pre-built Xen and HaLVM sources. If you are viewing this wiki page on your development machine, you should be able to [click here for Fedora 22](http://repos.halvm.org/22/x86_64/halvm-yum-repo-22-2.fc22.noarch.rpm) or [click here for Fedora 23](http://repos.halvm.org/23/x86_64/halvm-yum-repo-23-2.fc23.noarch.rpm). Otherwise, you can download and install the package from the command line, as follows:
+For those using Fedora, the easiest way to get started with the HaLVM is to add the official HaLVM repository to your `yum` configuration and download the pre-built Xen and HaLVM sources. If you are viewing this wiki page on your development machine, you should be able to [click here for Fedora 24](http://repos.halvm.org/fedora-24/x86_64/halvm-yum-repo-24-3.fc24.noarch.rpm) or [click here for Fedora 25](http://repos.halvm.org/fedora-25/x86_64/halvm-yum-repo-25-3.fc25.noarch.rpm). Otherwise, you can download and install the package from the command line, as follows:
 
-For Fedora 22:
+For Fedora 24:
  
-     dnf install http://repos.halvm.org/22/x86_64/halvm-yum-repo-22-2.fc22.noarch.rpm
+     dnf install http://repos.halvm.org/fedora-24/x86_64/halvm-yum-repo-24-3.fc24.noarch.rpm
 
-For Fedora 23:
+For Fedora 25:
 
-     dnf install http://repos.halvm.org/23/x86_64/halvm-yum-repo-23-2.fc23.noarch.rpm    
+     dnf install http://repos.halvm.org/fedora-25/x86_64/halvm-yum-repo-25-3.fc25.noarch.rpm    
 
 Then run `dnf update` and `dnf install halvm-xen halvm-xen-devel HaLVM`. After installing these packages, reboot Fedora using the Xen Hypervisor option in the bootloader.
 
@@ -51,17 +51,6 @@ Whatever you want, really. We started out using it as a platform for playing aro
 The HaLVM comes with an array of examples and test cases, located in the `examples` directory of the main HaLVM tree. These may be a good place to start (you may need to install the package `openssl-static` to compile all of the examples). In addition, we recommend checking out the library documentation for the HaLVM-specific libraries.
 
 Finally, we strongly recommend you at least flip on the `verbose` option for your hypervisor, as described in the section [[SupportedSystems]]. This makes debugging much easier. 
-
-How mature is the HaLVM?
-------------------------
-
-Eh.
-
-The current master branch is a "developer's preview" branch, for lack of a better term. In its current form (October 18th, 2013), the HaLVM has been tested on 64-bit, Xen 4.2, Fedora 19-based systems. To some extent. Brief translation: it works on my machine, sometimes, and I'm hoping it works on yours, sometimes.
-
-At some future date, we will reach feature-completeness and meet our robustness goals, at which time we will branch off a stable release for those interested. 
-
-If you would like to report a problem you have found, please file a bug report using the issue list associated with this GitHub tree. You will want to [sign up for the mailing list](http://community.galois.com/mailman/listinfo/halvm-devel sign up for the mailing list) first, of course.
 
 How can I get involved?
 -----------------------
