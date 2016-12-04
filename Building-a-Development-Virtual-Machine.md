@@ -1,5 +1,7 @@
 # Building a Development VM for the HaLVM
 
+This guide is no longer maintained. Please see [HACKING.md](https://github.com/GaloisInc/HaLVM/blob/master/HACKING.md) for the information.
+
 ## Purpose For This Guide
 
 This guide will walk you through building a virtual machine in which to develop with the HaLVM. These instructions have been written using VMWare Fusion 7.1.2 on a Mac. In the past, steps very similar to the ones I'm proposing have worked with with VMWare for Linux, VMWare for Windows, and VirtualBox. However, you may need to do things in a slightly different order. Good luck! If you have any suggestions, or if you want to add caveats for those other systems, please consider either filing a bug report or simply editing this wiki page yourself.
@@ -337,4 +339,3 @@ $ halvm-cabal install -f-network -fhans
 ```
 
 ### Creating a fedora boot disk
-
