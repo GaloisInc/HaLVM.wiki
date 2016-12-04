@@ -2,7 +2,7 @@
 
 Galois does its primary HaLVM development work on Fedora.
 
-Typically, you can expect that we're using 64-bit machines running either the latest version of Fedora or the version prior. For example, we're only now (Jan 1st, 2015) beginning to switch over to Fedora 21 from Fedora 20.
+Typically, you can expect that we're using 64-bit machines running either the latest version of Fedora or the version prior. For example, at the moment (4Dec2016) we support anything from Fedora 23 on, but will probably stop testing Fedora 23 versions in the next couple months.
 
 We also have build slaves running builds for these (Fedora RELEASE and RELEASE-1), for 32-bit PAE Fedora systems (RELEASE and RELEASE-1), and for whatever Ubuntu LTS is most recent. However, these only do build testing, not actual testing.
 
@@ -10,11 +10,7 @@ Every once and awhile, we'll also do a test or three on Arch. Usually it's when 
 
 ## Multi-CPU Systems
 
-HaLVMs will now support multiple virtual processors if provided them and if you compile with the `-threaded` flag. The latter will require changes to your build scripts or cabal files. The former simply requires a change to your config file, along these lines:
-
-     vcpus = 4
-
-I should also note that the `-threaded` flag makes some IO-bound HaLVMs run faster, even when used with a single virtual CPU.
+In prior versions of the HaLVM, we supported multi-vCPU HaLVMs. Since those releases, we have found various instabilities whose source would require deep changes to the underlying infrastructure. We strongly recommend against using multi-vCPU systems for now.
 
 ## Potentially Useful Xen Modifications
 
@@ -26,17 +22,15 @@ Firstly, when building Xen, we turn on the `verbose` flag. We usually do this by
 
 We suspect that this slows the kernel down, but we haven't done any testing to confirm or quantify this.
 
-If you want to work with Fedora, then we have a yum repository all set up and ready to go for you. If you are viewing this wiki page on your development machine, you should be able to [click here for Fedora 20](http://www.galois.com/~awick/halvm-fedora/20/halvm-yum-repo-20-1.fc20.src.rpm) or [click here for Fedora 21](http://www.galois.com/~awick/halvm-fedora/21/halvm-yum-repo-21-1.fc21.src.rpm). Otherwise, you can download and install the package from the command line, as follows:
+If you want to work with Fedora, then we have a yum repository all set up and ready to go for you. If you are viewing this wiki page on your development machine, you should be able to [click here for Fedora 24](http://repos.halvm.org/fedora-24/x86_64/halvm-yum-repo-24-3.fc24.noarch.rpm) or [click here for Fedora 25](http://repos.halvm.org/fedora-25/x86_64/halvm-yum-repo-25-3.fc25.noarch.rpm). Otherwise, you can download and install the package from the command line, as follows:
 
-For Fedora 20:
+For Fedora 24:
 
-     wget http://www.galois.com/~awick/halvm-fedora/20/halvm-yum-repo-20-1.fc20.src.rpm
-     yum install halvm-yum-repo-20-1.fc20.src.rpm
+     dnf install http://repos.halvm.org/fedora-24/x86_64/halvm-yum-repo-24-3.fc24.noarch.rpm
 
-For Fedora 21:
+For Fedora 25:
 
-     wget http://www.galois.com/~awick/halvm-fedora/21/halvm-yum-repo-21-1.fc21.src.rpm
-     yum install halvm-yum-repo-20-1.fc21.src.rpm
+     dnf install http://repos.halvm.org/fedora-25/x86_64/halvm-yum-repo-25-3.fc25.noarch.rpm
 
 Then run `yum update` and `yum install halvm-xen halvm-xen-devel`. Eventually we should probably put pre-packaged versions of the HALVM, there.
 
@@ -44,11 +38,7 @@ For those not using Fedora, then all you need to do is add 'verbose=y' to whatev
 
 ### ... And then make it do something.
 
-Once you've built a version of Xen with the verbose flag on, you then actually have to tell Xen to push data out in a way that you can reach it. If you're using a version of Xen prior to Fedora 21 / Xen 4.4, then you need to add the following line to `/etc/default/grub`:
-
-     GRUB_CMDLINE_XEN="console_to_ring"
-
-If you're using Fedora 21 / Xen 4.4.1+, then you need to add this line to `/etc/default/grub`:
+Once you've built a version of Xen with the verbose flag on, you then actually have to tell Xen to push data out in a way that you can reach it. To do so, you need to add this line to `/etc/default/grub`:
 
      GRUB_CMDLINE_XEN="console_to_ring loglvl=all guest_loglvl=all"
 
