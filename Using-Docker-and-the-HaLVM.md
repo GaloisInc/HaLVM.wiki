@@ -41,6 +41,6 @@ For the other two axes, please see the following grid:
 
 So, to run an interactive shell on the _integer-simple_ version of the extended set, you'd run:
 
-  `docker run --it halvm/extended zsh`
+  `docker run -it halvm/extended zsh`
 
 You can also see all the images, and their related tags and `Dockerfiles`, at the [HaLVM Docker Hub page](https://hub.docker.com/u/halvm/).
