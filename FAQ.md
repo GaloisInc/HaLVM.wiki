@@ -16,6 +16,10 @@ If a filesystem is needed, access to Xen disks as block devices is available thr
 the `XenDevice` library. There is also `HalFS`, though this has not been supported
 for quite some time.
 
+### Am I hosed if `halvm-cabal install` fails due to a missing C header file?
+
+Not necessarily, but when you depend on a C library you have to be a bit careful. I think, for example, you can get `zlib` working by doing a little advanced prep: putting the header files somewhere that HaLVM can find them, making sure that the C `zlib` builds against HaLVM's libc, making sure to add the appropriate linker flags that get Cabal sorted out, etc.
+
 ### Does the HaLVM support Cabal sandboxes?
 
 In our experience, Cabal sandboxes work fine with the HaLVM.
