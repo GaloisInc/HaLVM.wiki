@@ -1,5 +1,3 @@
-Building HaLVMs with [Nix](https://nixos.org/nix/)
-==============================
 An optional approach to building HaLVM's is with the [`Nix`](https://nixos.org/nix/) package manager.
 
 ## Table of Contents
