@@ -15,7 +15,7 @@ An optional approach to building HaLVM's is with the [`Nix`](https://nixos.org/n
 5. [Additional Resources](#additional-resources)
 
 ## Motivation
-When building complex projects (i.e. with multiple GHC's) it is often desirable to have a build tool that can abstract over different compilers / language ecosystems. Nix is one such tool.
+When building complex projects (i.e. with multiple GHCs) it is often desirable to have a build tool that can abstract over different compilers / language ecosystems. Nix is one such tool.
 
 ## What is Nix
 `Nix` is both a language and a package manager that was designed with the intent of building packages in a reproducible way.
