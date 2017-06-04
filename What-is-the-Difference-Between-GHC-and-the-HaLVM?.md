@@ -139,7 +139,7 @@ make install
 
   * We also use our own branch of the GHC `base` library, which we call [halvm-base](https://github.com/GaloisInc/halvm-base). For somewhat annoying reasons, this is dynamically pulled by the HaLVM build system, rather than being linked as a submodule. Looking ahead, future revisions of GHC pull `base` back into the GHC repository, so we may be able to get rid of this nonsense. Thus, depending on where you are building, you might see `halvm-base` in `<topdir>/halvm-ghc/libraries/base`, or you might not.
 
-That concludes our survey of the repositories that make up the core HaLVM. As we mentioned them in the libraries section, I will also point out the [HaNS](http://github.com/GaloisInc/hans), [HalFS](http://github.com/GalosInc/halfs), and [network-hans](http://github.com/GaloisInc/hans) libraries.
+That concludes our survey of the repositories that make up the core HaLVM. As we mentioned them in the libraries section, I will also point out the [HaNS](http://github.com/GaloisInc/hans), [HalFS](https://github.com/GaloisInc/halfs), and [network-hans](http://github.com/GaloisInc/hans) libraries.
 
 That's it.
 
