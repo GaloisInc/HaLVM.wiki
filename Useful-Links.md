@@ -7,7 +7,7 @@
 * [network-hans](https://github.com/GaloisInc/network-hans), some interfaces for networking
 * [HaNS network stack](https://github.com/GaloisInc/HaNS)
 
-### Pre-built Resource
+### Pre-built Resource (NO LONGER MAINTAINED, SORRY!)
 * [A complete fedora virtual box image with compiled development environment](https://goo.gl/jHuKqM)
     + size: 4GB
     + username: root
